@@ -1,6 +1,6 @@
 // Daily Crosswords service worker: makes the app load instantly and work offline.
 // When you change index.html, bump VERSION so everyone gets the new copy.
-const VERSION = 'lg-crosswords-v2';
+const VERSION = 'lg-crosswords-v3';
 const CORE = [
   './',
   './index.html',
