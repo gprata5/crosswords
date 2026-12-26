@@ -47,6 +47,15 @@ Computer (Chrome / Edge): click the install icon in the address bar.
 Updating the app later
 ----------------------
 1. Replace index.html with the new version.
-2. In sw.js, change VERSION (e.g. 'lg-crosswords-v2' to 'lg-crosswords-v3').
+2. In sw.js, change VERSION (e.g. 'lg-crosswords-v3' to 'lg-crosswords-v4').
 3. Upload both. Players get the update the next time they open the app
    (sometimes the time after that).
+
+
+Adding more clues
+-----------------
+The clue lists are near the top of the script in index.html (QUICK, CRYPTIC and
+THEMES), one ANSWER|Clue per line. Add new ones at the end of a list. No clue
+comes back until its whole list has been used, so longer lists mean longer gaps.
+Changing a list reshuffles the schedule from 27 December 2026 on, so saved
+progress on puzzles since then starts afresh.
