@@ -1,6 +1,7 @@
 // Daily Crosswords service worker: makes the app load instantly and work offline.
 // When you change index.html, bump VERSION so everyone gets the new copy.
-const VERSION = 'lg-crosswords-v3';
+const PREFIX = 'lg-crosswords-';   // other apps on the same address keep their own copies
+const VERSION = PREFIX + 'v3';
 const CORE = [
   './',
   './index.html',
@@ -17,7 +18,7 @@ self.addEventListener('install', e => {
 self.addEventListener('activate', e => {
   e.waitUntil(
     caches.keys()
-      .then(keys => Promise.all(keys.filter(k => k !== VERSION).map(k => caches.delete(k))))
+      .then(keys => Promise.all(keys.filter(k => k.startsWith(PREFIX) && k !== VERSION).map(k => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
